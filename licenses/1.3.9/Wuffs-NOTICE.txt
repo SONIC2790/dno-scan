@@ -1,0 +1,4 @@
+Wuffs (Wrangling Untrusted File Formats Safely)
+Copyright 2017 The Wuffs Authors.
+Apache License 2.0; see Wuffs-LICENSE.txt.
+Exact native Skia dependency: https://skia.googlesource.com/external/github.com/google/wuffs-mirror-release-c.git/+/e3f919ccfe3ef542cfc983a82146070258fb57f8

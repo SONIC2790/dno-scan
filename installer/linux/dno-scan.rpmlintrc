@@ -1,0 +1,5 @@
+# This GUI application has no public source URL or command-line manual page.
+# Its user documentation is provided by the application UI.
+addFilter("W: no-url-tag")
+addFilter("W: no-manual-page-for-binary dno-scan")
+addFilter("W: no-documentation")

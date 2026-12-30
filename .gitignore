@@ -1,0 +1,15 @@
+# Build outputs and local environment
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.pdb
+*.log
+*.tmp
+out/
+installer/Output/
+installer/build-*/
+installer/linux/build/
+installer/linux/nfpm-*.generated.yaml
+GIT.md

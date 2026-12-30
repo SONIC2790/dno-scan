@@ -1,0 +1,13 @@
+48c95bce9cd227fb04a535dd91e62698beb3f5cceb5ebe3e6474a95b2c2f9b03  DNO.Scan-1.3.9-Licenses.zip
+82e904b5893bd94f306e38691aac2d80c67eafe1f654c2813713f56c1ceb5357  linux/dno-scan-1.3.9-3.x86_64.rpm
+b47936ae6a1679a14ef7f19261b891f5a63d5284ec22261b38ef07923551d3c7  README.md
+bf16284e9f1af32f46c5cb29ec58087336aed299b77750081928ba6f2782f9d7  third-party-sources/DNO.Scan-1.3.9-OCR-source.zip
+7585fc10148847cb0d7ba3234047788725d867fe0e509b025d9725304d9913b0  third-party-sources/HarfBuzz-7.3.0-4584bcd-source.zip
+08abb06b53d0c3a3a8a3e7eff339beb0535ba2d3982ff11009ae4432c1245ab9  third-party-sources/NAPS2-SDK-1.6.1-corresponding-source-c6c7622.zip
+757aaae74e39689647a44b7ce030aca82f039cdad8c0a9d3677e5b7617ff0160  third-party-sources/README.md
+c58c28893f02f02f12af0cce3189f3db2b2e2b1c3dcff027f9e0ca6de8090129  third-party-sources/Skia-native-HarfBuzzSharp-4bed689-source.zip
+09dcb623a22d874620cf6f393b2d01b375e933c50c65fd257f10f51aa6f97ba3  third-party-sources/Skia-native-m159-b2cfee4-source.zip
+d07eeda829e04a7c38857501bba71732efe3f7273c09d244ca202aca66ca4be5  third-party-sources/SkiaSharp-4.159.0-ba5e49b-source.zip
+a0533988e4df79610e5ead37ef928c51d94785be7ef17299eb649678101ff02a  third-party-sources/SkiaSharp-HarfBuzzSharp-2.88.9-source.zip
+c4c14a4ab207f00c1f9da986ea449f85a378dadd867c7810b287c305848b82d0  windows/DNO.Scan-1.3.9-Windows-x64.zip
+04663e0df0ae7f646fb2268408526420364166a615cb8ab4d4d837f36f0a56b1  windows/DNO.Scan-Setup-1.3.9.exe

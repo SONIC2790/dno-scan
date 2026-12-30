@@ -1,0 +1,24 @@
+name: dno-scan
+arch: amd64
+platform: linux
+version: "${SCAN_VERSION}"
+release: "3"
+maintainer: DNO-iT
+license: "Proprietary own code; third-party licenses included"
+description: DNO.Scan document scanner with SANE, eSCL and OCR
+depends:
+  - sane-backends
+  - fontconfig
+rpm:
+  compression: gzip
+contents:
+  - src: /usr/lib/dno-scan/DNO.Scan.App
+    dst: /usr/bin/dno-scan
+    type: symlink
+  - src: dno-scan.desktop
+    dst: /usr/share/applications/dno-scan.desktop
+  - src: ../logo.png
+    dst: /usr/share/icons/hicolor/256x256/apps/dno-scan.png
+
+  - src: ../logo.png
+    dst: /usr/share/icons/hicolor/512x512/apps/dno-scan-1.3.9.png

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAPS2.Images.Skia" Version="1.6.1" />
+    <PackageReference Include="NAPS2.Sdk" Version="1.6.1" />
+    <PackageReference Include="NAPS2.Sdk.Worker.Win32" Version="1.6.1" />
+    <PackageReference Include="NAPS2.Tesseract.Binaries" Version="1.5.0" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
+    <PackageReference Include="PDFtoImage" Version="6.0.0" />
+    <PackageReference Include="BitMiracle.LibTiff.NET" Version="2.4.660" />
+    <PackageReference Include="ZXing.Net" Version="0.16.11" />
+  </ItemGroup>
+
+</Project>
+

@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Version>1.3.9</Version>
+    <AssemblyVersion>1.3.9.0</AssemblyVersion>
+    <FileVersion>1.3.9.0</FileVersion>
+    <InformationalVersion>1.3.9</InformationalVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationManifest>app.manifest</ApplicationManifest><ApplicationIcon Condition="'$(RuntimeIdentifier)' == 'win-x64'">..\..\installer\logo.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.0" />
+    <!-- Avalonia 11.3 pulls an old native libSkiaSharp (ABI 88). Use only
+         the native library matching the managed SkiaSharp ABI (159).
+         Excluding the legacy package prevents duplicate libSkiaSharp.so in
+         self-contained Linux bundles. -->
+    <PackageReference Include="SkiaSharp" Version="4.159.0" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="2.88.9" ExcludeAssets="all" PrivateAssets="all" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DNO.Scan.Core\DNO.Scan.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Логотип-сканер: кнопка «Сканер» и значок в шапке окон. -->
+    <AvaloniaResource Include="Assets\logo.png;Assets\dno_logo.png;Assets\dno_logo_black.png" />
+    <Content Include="Assets\Ocr\osd.traineddata;Assets\Ocr\rus.traineddata;Assets\Ocr\eng.traineddata"
+             Link="tessdata\%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Assets\Licenses\*.*;Assets\Ocr\LICENSE-tessdata_fast.txt;Assets\Ocr\LICENSE-NAPS2.Tesseract.Binaries.txt"
+             Link="licenses\%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- NAPS2.Worker.exe (TWAIN) должен лежать рядом с exe: single-file его не упаковывает. -->
+  <Target Name="CopyNaps2Worker" AfterTargets="Publish" Condition="Exists('$(OutDir)NAPS2.Worker.exe')">
+    <Copy SourceFiles="$(OutDir)NAPS2.Worker.exe" DestinationFolder="$(PublishDir)" />
+  </Target>
+  <Target Name="CopyOcrRuntime" AfterTargets="Publish">
+    <PropertyGroup>
+      <TesseractBinary Condition="'$(RuntimeIdentifier)' == 'win-x64'">$(ProjectDir)Assets\Ocr\Windows\tesseract.exe</TesseractBinary>
+      <TesseractDestination Condition="'$(RuntimeIdentifier)' == 'win-x64'">$(PublishDir)_win64\tesseract.exe</TesseractDestination>
+      <TesseractBinary Condition="'$(RuntimeIdentifier)' == 'linux-x64'">$(TargetDir)_linux\tesseract</TesseractBinary>
+      <TesseractDestination Condition="'$(RuntimeIdentifier)' == 'linux-x64'">$(PublishDir)_linux\tesseract</TesseractDestination>
+    </PropertyGroup>
+    <MakeDir Directories="$(PublishDir)tessdata" Condition="'$(RuntimeIdentifier)' == 'win-x64' or '$(RuntimeIdentifier)' == 'linux-x64'" />
+    <MakeDir Directories="$(PublishDir)_win64" Condition="'$(RuntimeIdentifier)' == 'win-x64'" />
+    <MakeDir Directories="$(PublishDir)_linux" Condition="'$(RuntimeIdentifier)' == 'linux-x64'" />
+    <Error Text="Не найден Tesseract для $(RuntimeIdentifier): $(TesseractBinary)" Condition="('$(RuntimeIdentifier)' == 'win-x64' or '$(RuntimeIdentifier)' == 'linux-x64') and !Exists('$(TesseractBinary)')" />
+    <Copy SourceFiles="$(ProjectDir)Assets\Ocr\osd.traineddata;$(ProjectDir)Assets\Ocr\rus.traineddata;$(ProjectDir)Assets\Ocr\eng.traineddata"
+          DestinationFolder="$(PublishDir)tessdata" Condition="'$(RuntimeIdentifier)' == 'win-x64' or '$(RuntimeIdentifier)' == 'linux-x64'" />
+    <Copy SourceFiles="$(TesseractBinary)" DestinationFiles="$(TesseractDestination)"
+          Condition="Exists('$(TesseractBinary)')" />
+  </Target>
+</Project>

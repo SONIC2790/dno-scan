@@ -1,0 +1,60 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <SolidColorBrush x:Key="Bg">#0E0F12</SolidColorBrush>
+    <SolidColorBrush x:Key="Panel">#1A1D22</SolidColorBrush>
+    <SolidColorBrush x:Key="PanelLine">#2A2E35</SolidColorBrush>
+    <SolidColorBrush x:Key="Accent">#22A559</SolidColorBrush>
+    <SolidColorBrush x:Key="Muted">#8A919C</SolidColorBrush>
+  </Styles.Resources>
+
+  <Style Selector="Window"><Setter Property="Background" Value="{DynamicResource BaseSurface}"/><Setter Property="FontFamily" Value="Segoe UI, Noto Sans, sans-serif"/></Style>
+  <Style Selector="TextBlock.label"><Setter Property="Foreground" Value="{DynamicResource SubtleText}"/><Setter Property="FontSize" Value="12"/><Setter Property="Margin" Value="0,12,0,4"/></Style>
+
+  <Style Selector="TextBox, ComboBox">
+    <Setter Property="Background" Value="{DynamicResource BaseSurface}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}"/>
+    <Setter Property="CornerRadius" Value="7"/>
+    <Setter Property="MinHeight" Value="34"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+  </Style>
+
+  <Style Selector="Button.icon"><Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource BodyText}"/><Setter Property="FontSize" Value="18"/><Setter Property="Padding" Value="10,4"/></Style>
+  <Style Selector="Button.icon:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource SmallSurface}"/></Style>
+
+  <Style Selector="Button.main">
+    <Setter Property="Background" Value="{DynamicResource ActionBrush}"/><Setter Property="Foreground" Value="White"/>
+    <Setter Property="FontSize" Value="18"/><Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="CornerRadius" Value="6"/><Setter Property="Height" Value="56"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+  </Style>
+  <Style Selector="Button.main:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource ActionHover}"/></Style>
+  
+  
+  <Style Selector="Button.main.busy /template/ ContentPresenter"><Setter Property="Background" Value="#3A3F48"/></Style>
+  <Style Selector="Button.small"><Setter Property="Background" Value="{DynamicResource SmallSurface}"/><Setter Property="MinHeight" Value="34"/><Setter Property="CornerRadius" Value="7"/></Style>
+  <Style Selector="ScrollViewer">
+    <Setter Property="AllowAutoHide" Value="False"/>
+  </Style>
+  <Style Selector="TabControl.compact TabItem">
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="MinHeight" Value="32"/>
+    <Setter Property="Padding" Value="10,5"/>
+  </Style>
+  <Style Selector="TextBlock.section">
+    <Setter Property="Foreground" Value="{DynamicResource BodyText}"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="FontSize" Value="14"/>
+  </Style>
+  <Style Selector="Button.header">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource HeaderText}"/>
+    <Setter Property="CornerRadius" Value="7"/>
+  </Style>
+  <Style Selector="Button.header:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource HeaderHover}"/>
+    <Setter Property="Foreground" Value="{DynamicResource HeaderText}"/>
+  </Style>
+</Styles>

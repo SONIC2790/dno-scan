@@ -1,0 +1,48 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="DNO.Scan.App.App"
+             RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="HeaderSurface" Color="#EDF5FF"/>
+          <SolidColorBrush x:Key="CaptionSurface" Color="#DCEBFF"/>
+          <SolidColorBrush x:Key="HeaderText" Color="#173459"/>
+          <SolidColorBrush x:Key="HeaderHover" Color="#CBDDF5"/>
+          <SolidColorBrush x:Key="ActionBrush" Color="#1D5FCB"/>
+          <SolidColorBrush x:Key="ActionHover" Color="#174EAA"/>
+          <SolidColorBrush x:Key="DeleteBrush" Color="#9E3445"/>
+          <SolidColorBrush x:Key="BaseSurface" Color="#E8EFF8"/>
+          <SolidColorBrush x:Key="RailSurface" Color="#FCFCFD"/>
+          <SolidColorBrush x:Key="PanelSurface" Color="#FFFFFF"/>
+          <SolidColorBrush x:Key="LineBrush" Color="#CCD4DE"/>
+          <SolidColorBrush x:Key="SmallSurface" Color="#EAF0F8"/>
+          <SolidColorBrush x:Key="SubtleText" Color="#475569"/>
+          <SolidColorBrush x:Key="BodyText" Color="#1F2937"/>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="HeaderSurface" Color="#172235"/>
+          <SolidColorBrush x:Key="CaptionSurface" Color="#111B2B"/>
+          <SolidColorBrush x:Key="HeaderText" Color="#E6EEFC"/>
+          <SolidColorBrush x:Key="HeaderHover" Color="#293B56"/>
+          <SolidColorBrush x:Key="ActionBrush" Color="#3D76D7"/>
+          <SolidColorBrush x:Key="ActionHover" Color="#3367C1"/>
+          <SolidColorBrush x:Key="DeleteBrush" Color="#F0A5B0"/>
+          <SolidColorBrush x:Key="BaseSurface" Color="#101827"/>
+          <SolidColorBrush x:Key="RailSurface" Color="#141E2E"/>
+          <SolidColorBrush x:Key="PanelSurface" Color="#192537"/>
+          <SolidColorBrush x:Key="LineBrush" Color="#324258"/>
+          <SolidColorBrush x:Key="SmallSurface" Color="#243248"/>
+          <SolidColorBrush x:Key="SubtleText" Color="#A6B4C9"/>
+          <SolidColorBrush x:Key="BodyText" Color="#E2EAF7"/>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+      <Color x:Key="SystemAccentColor">#397BDF</Color>
+    </ResourceDictionary>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://DNO.Scan.App/Theme.axaml" />
+  </Application.Styles>
+</Application>

@@ -1,0 +1,5 @@
+installer/linux/*.sh text eol=lf
+installer/linux/*.spec text eol=lf
+installer/linux/*.desktop text eol=lf
+releases/**/*.md text eol=lf
+releases/**/SHA256SUMS.txt text eol=lf

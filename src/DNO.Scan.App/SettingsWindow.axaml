@@ -1,0 +1,155 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="DNO.Scan.App.SettingsWindow"
+        xmlns:local="using:DNO.Scan.App"
+        Title="Настройки — DNO.Scan" Width="900" Height="640" WindowStartupLocation="CenterOwner"
+        ExtendClientAreaToDecorationsHint="True" ExtendClientAreaChromeHints="PreferSystemChrome" ExtendClientAreaTitleBarHeightHint="29">
+  <Grid RowDefinitions="Auto,*">
+    <Border Grid.Row="0" x:Name="TitleBar" Height="29" Background="{DynamicResource CaptionSurface}">
+      <StackPanel Orientation="Horizontal" Margin="10,0" Spacing="8" VerticalAlignment="Center">
+        <Image Source="avares://DNO.Scan.App/Assets/logo.png" Width="22" Height="22"/>
+        <TextBlock x:Name="TitleText" Text="Настройки — DNO.Scan" FontSize="12" FontFamily="Segoe UI" Foreground="{DynamicResource HeaderText}"/>
+      </StackPanel>
+    </Border>
+
+    <TabControl Grid.Row="1" x:Name="SettingsTabs" Classes="compact" Padding="0"
+                Background="{DynamicResource HeaderSurface}" Foreground="{DynamicResource HeaderText}">
+      <TabControl.Styles>
+        <Style Selector="TabControl#SettingsTabs /template/ ContentPresenter#PART_SelectedContentHost">
+          <Setter Property="Background" Value="{DynamicResource PanelSurface}"/>
+        </Style>
+      </TabControl.Styles>
+      <TabItem Header="Профили" Foreground="{DynamicResource HeaderText}">
+        <Grid ColumnDefinitions="260,*">
+          <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,1,0" Padding="12">
+            <DockPanel>
+              <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="6" Margin="0,10,0,0">
+                <Button x:Name="AddBtn" Classes="small" Width="36" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip.Tip="Добавить профиль">
+                  <Path Width="24" Height="24" Stretch="None" Stroke="{DynamicResource BodyText}" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Data="M5 12 H19 M12 5 V19"/>
+                </Button>
+                <Button x:Name="CopyBtn" Classes="small" Width="36" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip.Tip="Копировать профиль">
+                  <Path Width="24" Height="24" Stretch="None" Stroke="{DynamicResource BodyText}" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Data="M8 4 H20 V16 H17 M4 8 H16 V20 H4 Z"/>
+                </Button>
+                <Button x:Name="DelBtn" Classes="small" Width="36" Padding="0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" ToolTip.Tip="Удалить профиль">
+                  <Path Width="24" Height="24" Stretch="None" Stroke="{DynamicResource DeleteBrush}" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" Data="M4,7 H20 M9,7 V4.5 H15 V7 M6,7 L7,20.5 H17 L18,7 M10,11 V17 M14,11 V17"/>
+                </Button>
+              </StackPanel>
+              <TextBlock DockPanel.Dock="Top" Text="ПРОФИЛИ" Foreground="{DynamicResource SubtleText}" FontSize="12" Margin="4,0,0,8"/>
+              <ListBox x:Name="ProfileList" Background="Transparent" ScrollViewer.AllowAutoHide="False"/>
+            </DockPanel>
+          </Border>
+
+          <Border Grid.Column="1" Padding="24,16">
+            <DockPanel>
+              <Button x:Name="SaveBtn" Classes="main scan" Content="Сохранить" Margin="0,12,0,0" Width="120" Height="36" FontSize="14"
+                      DockPanel.Dock="Bottom" HorizontalAlignment="Right"/>
+              <ScrollViewer VerticalScrollBarVisibility="Visible">
+                <StackPanel MaxWidth="490" HorizontalAlignment="Stretch">
+                  <TextBlock Classes="label" Text="Название профиля"/>
+                  <TextBox x:Name="ProfileNameBox"/>
+
+                  <TextBlock Classes="label" Text="Сканер"/>
+                  <Grid ColumnDefinitions="*,Auto">
+                    <ComboBox x:Name="ScannerBox"/>
+                    <Button x:Name="RefreshBtn" Grid.Column="1" Classes="small" Content="Обновить" Margin="6,0,0,0"/>
+                  </Grid>
+                  <ProgressBar x:Name="SearchProgress" Height="4" Margin="0,8,0,2" IsVisible="False"
+                               IsIndeterminate="True" Foreground="{DynamicResource ActionBrush}"/>
+                  <TextBlock x:Name="ScannerStatus" Foreground="{DynamicResource SubtleText}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                  <TextBlock Classes="label" Text="Сетевой сканер по IP или имени (eSCL / AirScan)"/>
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBox x:Name="NetworkAddress" Watermark="192.168.1.25 или scanner.local"
+                             ToolTip.Tip="Можно указать порт или полный URL, например http://scanner.local:8080/eSCL"/>
+                    <Button x:Name="ConnectBtn" Grid.Column="1" Classes="small" Content="Подключить" Margin="6,0,0,0"/>
+                  </Grid>
+                  <TextBlock Classes="label" Text="Драйвер"/>
+                  <ComboBox x:Name="DriverBox"/>
+                  <Button Classes="small" x:Name="StatusBtn" Margin="0,6" Content="Проверить состояние сканера"/>
+                  <TextBlock Classes="label" Text="Источник бумаги"/>
+                  <ComboBox x:Name="SourceBox"/>
+                  <TextBlock Classes="label" Text="Стороны"/>
+                  <ComboBox x:Name="SidesBox"/>
+                  <CheckBox x:Name="SkipBlankBox" Content="Пропускать пустые страницы" Margin="0,6,0,0"
+                            Foreground="{DynamicResource BodyText}"/>
+                  <TextBlock Classes="label" Text="Размер страницы"/>
+                  <ComboBox x:Name="PageSizeBox"/>
+                  <Grid x:Name="CustomPaper" ColumnDefinitions="*,*" IsVisible="False">
+                    <StackPanel Margin="0,0,4,0">
+                      <TextBlock Classes="label" Text="Ширина, мм"/>
+                      <NumericUpDown x:Name="PaperWidth" Minimum="1" Maximum="5000"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                      <TextBlock Classes="label" Text="Высота, мм"/>
+                      <NumericUpDown x:Name="PaperHeight" Minimum="1" Maximum="5000"/>
+                    </StackPanel>
+                  </Grid>
+                  <TextBlock Classes="label" Text="Разрешение"/>
+                  <ComboBox x:Name="DpiBox"/>
+                  <TextBlock Classes="label" Text="Цвет"/>
+                  <ComboBox x:Name="ColorBox"/>
+
+                  <TextBlock Classes="label" Text="Формат сохранения"/>
+                  <ComboBox x:Name="OutputFormatBox"/>
+                  <CheckBox x:Name="AutoSaveBox" Content="Автосохранение: сохранять сразу после скана" Foreground="{DynamicResource BodyText}" Margin="0,12,0,0"
+                            ToolTip.Tip="Сохраняет сразу после автоматической обработки. Отключите для ручного кадрирования и поворота."/>
+
+                  <CheckBox x:Name="MultiPageBox" Content="Многостраничный документ (PDF и TIFF — все страницы в один файл)"
+                            Foreground="{DynamicResource BodyText}" Margin="0,8,0,0"
+                            ToolTip.Tip="Выключено: для PDF и TIFF каждая страница сохраняется отдельным файлом"/>
+
+                  <CheckBox x:Name="AutoRotate180Box" Content="Автоповорот текста вверх ногами (180°)" Foreground="{DynamicResource BodyText}" Margin="0,8,0,0"/>
+                  <CheckBox x:Name="AutoRotate90Box" Content="Автоповорот бокового текста (90° / 270°)" Foreground="{DynamicResource BodyText}" Margin="0,8,0,0"
+                            ToolTip.Tip="Определяет направление по тексту. При недостаточной уверенности оставляет страницу как есть."/>
+                  <CheckBox x:Name="PdfOcrBox" Content="Распознавать текст в PDF (русский + английский)" Foreground="{DynamicResource BodyText}" Margin="0,8,0,0"
+                            ToolTip.Tip="Выключите для быстрого сохранения PDF без поиска по тексту."/>
+                  <Expander Header="Обработка и пакетное сканирование" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Margin="0,10,0,0"><StackPanel>
+                    <CheckBox x:Name="FavoriteBox" Content="Показывать в избранных профилях"/>
+                    <CheckBox x:Name="TrimBox" Content="Обрезать рамки и пустые поля"/>
+                    <CheckBox x:Name="AutoSizeBox" Content="Определять края документа при сканировании"/>
+                    <CheckBox x:Name="CleanBox" Content="Осветлять фон, убирать точки, усиливать текст"/>
+                    <CheckBox x:Name="HolesBox" Content="Удалять следы дырокола по краям"/>
+                    <CheckBox x:Name="AutoColorBox" Content="Цветной или чёрно-белый по содержимому"/>
+                    <CheckBox x:Name="BookBox" Content="Делить разворот на левый и правый лист"/>
+                    <CheckBox x:Name="ContinuousBox" Content="Стекло по таймеру или дозагрузка автоподатчика"/>
+                    <TextBlock Classes="label" Text="Интервал сканирования со стекла, с"/><NumericUpDown x:Name="IntervalBox" Minimum="1" Maximum="600"/>
+                    <TextBlock Classes="label" Text="Новый документ"/>
+                    <ComboBox x:Name="SplitBox">
+                    <ComboBoxItem>Без разделения</ComboBoxItem>
+                    <ComboBoxItem>По пустому листу (исключить разделитель)</ComboBoxItem>
+                    <ComboBoxItem>Через каждые N страниц</ComboBoxItem>
+                    <ComboBoxItem>С листа с QR-кодом или штрихкодом</ComboBoxItem></ComboBox>
+                    <TextBlock Classes="label" Text="Страниц в документе (N)"/><NumericUpDown x:Name="BatchSizeBox" Minimum="1" Maximum="10000"/>
+                    <TextBlock Classes="label" Text="Название документа"/>
+                    <ComboBox x:Name="NamingBox">
+                    <ComboBoxItem>По шаблону</ComboBoxItem>
+                    <ComboBoxItem>Штрихкод или QR-код</ComboBoxItem>
+                    <ComboBoxItem>Первая строка текста</ComboBoxItem>
+                    <ComboBoxItem>Номер и дата из текста</ComboBoxItem></ComboBox></StackPanel></Expander>
+                  <TextBlock Classes="label" Text="Яркость"/>
+                  <Grid ColumnDefinitions="*,48">
+                    <Slider x:Name="BrightnessSlider" Minimum="-100" Maximum="100" TickFrequency="10" IsSnapToTickEnabled="True"/>
+                    <TextBlock Grid.Column="1" x:Name="BrightnessValue" Foreground="{DynamicResource BodyText}" VerticalAlignment="Center" TextAlignment="Right"/>
+                  </Grid>
+                  <TextBlock Classes="label" Text="Контрастность"/>
+                  <Grid ColumnDefinitions="*,48">
+                    <Slider x:Name="ContrastSlider" Minimum="-100" Maximum="100" TickFrequency="10" IsSnapToTickEnabled="True"/>
+                    <TextBlock Grid.Column="1" x:Name="ContrastValue" Foreground="{DynamicResource BodyText}" VerticalAlignment="Center" TextAlignment="Right"/>
+                  </Grid>
+
+                  <TextBlock Classes="label" Text="Шаблон названия файлов"/>
+                  <TextBox x:Name="NameTemplateBox"/>
+                  <TextBlock x:Name="NamePreview" Foreground="{DynamicResource BodyText}" FontSize="12" Margin="0,6,0,0"/>
+                  <TextBlock Foreground="{DynamicResource SubtleText}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"
+                             Text="Переменные: {дата} — 30.11.2026, {время} — 19-35-21, {номер} — 001, {профиль} — название профиля"/>
+                </StackPanel>
+              </ScrollViewer>
+            </DockPanel>
+          </Border>
+        </Grid>
+      </TabItem>
+      <TabItem x:Name="HistoryTab" Header="Журнал" Foreground="{DynamicResource HeaderText}"/>
+      <TabItem x:Name="NetworkTab" Header="Сеть" Foreground="{DynamicResource HeaderText}"/>
+      <TabItem Header="Информация о программе" Foreground="{DynamicResource HeaderText}"><local:AboutView/></TabItem>
+    </TabControl>
+  </Grid>
+</Window>

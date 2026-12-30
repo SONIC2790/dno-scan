@@ -1,0 +1,13 @@
+DNO.Scan 1.3.9 / 2026-12-30
+Exact native binary SHA-256; original NuGet payloads byte-identical where specified.
+Windows | libSkiaSharp.dll | skiasharp.nativeassets.win32/4.159.0 | 9f01058a37f223fd03ce5e25cdf7a7d986ea5421cc6f291dc27520e646138a44 | upstream commit ba5e49b756852a9038d9cec881b4f02f90a954f9
+ROSA | libSkiaSharp.so | skiasharp.nativeassets.linux.nodependencies/4.159.0 | c57d20f142a62d6a2855ff2225af6128b72ac170c8dfed80e42457020343f6cb | upstream commit ba5e49b756852a9038d9cec881b4f02f90a954f9
+Windows | libHarfBuzzSharp.dll | harfbuzzsharp.nativeassets.win32/7.3.0.3 | a54cfda99ffb965d4daa307c381763051ee638b629bfc0f424feb7a8046a7e36 | upstream commit 9699cdf046a989423a5e5eca68e7fd813486d81c
+ROSA | libHarfBuzzSharp.so | harfbuzzsharp.nativeassets.linux/7.3.0.3 | 95fad4b704332ff1a9d7e137ab5d1849b8711099be61fd5d264afe0562b306a2 | upstream commit 9699cdf046a989423a5e5eca68e7fd813486d81c
+Windows | av_libglesv2.dll | avalonia.angle.windows.natives/2.1.22045.20230930 | caff1be1faee32f7c5bfba9162ee617c347aad40772caa9a1aff794e3a191420 | upstream commit 26406952a84f41c4be1e762884cda61fd2e022a9
+Windows | NAPS2.Worker.exe | naps2.sdk.worker.win32/1.6.1 | 67ae4c83c5a4add7a0cd728e50af6afa69fb2ab28fc05b63332321d7e9d69426 | upstream commit c6c762214293097c522fc1b7656f106fbb66a7f2
+ROSA | tesseract | naps2.tesseract.binaries/1.5.0 | da5b7d8650ff2fc259601bb8df499a2f500393de8a1f7a552d00f54db9beac81 | upstream commit 638c2e40b54eb2b30b00898e12a514448462da63
+Windows | pdfium.dll | official PDFium chromium/8193 | c77f05e64e9f096bf2f1259cb0223510463c895232e4aa4eca210a4f5c972341
+ROSA | libpdfium.so | official PDFium chromium/8193 | 1142a56ba73b59095b561a3e77748a7be9bf07fdf4b33cc1038b58e2f0c30120
+Windows | _win64/tesseract.exe | independent pinned-source build | d455852888875aec17ad683dc545c0f2473c0eff8a37e91292090b4d2d9411db
+Original SkiaSharp/HarfBuzz native libraries were not rebuilt byte-for-byte; source revisions and original notices are preserved. Source codeload archives do not include every upstream submodule.

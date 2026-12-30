@@ -1,0 +1,3 @@
+# Windows OCR
+DNO.Scan 1.3.9 bundles the independently built Tesseract executable from the exact pinned source archive at releases/1.3.9/third-party-sources/DNO.Scan-1.3.9-OCR-source.zip.
+Set DNO_OCR_WORK to an empty scratch directory, DNO_OCR_SOURCE to this ZIP, DNO_OCR_TOOLCHAIN to the exact MSYS2 ucrt64/bin toolchain listed inside it, and execute python build-ocr-win.py. Verify the resulting SHA-256 and tests, then copy prefix/bin/tesseract.exe to src/DNO.Scan.App/Assets/Ocr/Windows/tesseract.exe. The app publish target copies this verified Windows executable instead of the original unpinned vcpkg binary. Linux continues using upstream NAPS2.Tesseract.Binaries exact payload.
